@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamood - Plataforma Académica</title>
+    
+    <!-- Metatags para SEO y redes sociales -->
+    <meta name="description" content="Dynamood es una aplicación académica que optimiza la comunicación en comunidades educativas, desarrollada con un enfoque en diseño UX/UI y sostenibilidad.">
+    <meta property="og:title" content="Dynamood - Innovación en Comunicación Académica">
+    <meta property="og:description" content="Transformamos la comunicación académica en una experiencia intuitiva y funcional. Conoce el proyecto Dynamood.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/2D436C/FFFFFF?text=DYNAMOOD">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* =============================================
+        GUÍA DE ESTILO OFICIAL - DYNAMOOD
+        =============================================
+        COLORES:
+        - Azul Corporativo: #2D436C (Principal)
+        - Gris Oscuro: #111827 (Texto Principal)
+        - Gris Medio: #6B7280 (Texto Secundario)
+        - Blanco Puro: #FFFFFF (Fondo Principal)
+        - Gris Claro: #F8F9FB (Fondos de Sección)
+
+        TIPOGRAFÍA:
+        - Familia: 'Inter', sans-serif
+        - Base: 16px
+        =============================================
+        */
+        :root {
+            --dynamo-blue: #2D436C;
+            --dynamo-dark-gray: #111827;
+            --dynamo-medium-gray: #6B7280;
+            --dynamo-light-gray: #F8F9FB;
+            --dynamo-white: #FFFFFF;
+        }
+
+        /* Base y Tipografía */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dynamo-white);
+            color: var(--dynamo-dark-gray);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: none; /* Ocultamos el cursor por defecto */
+        }
+        
+        /* Pantalla de Carga */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dynamo-dark-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+        .preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-text {
+            color: var(--dynamo-white);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Cursor Personalizado */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--dynamo-blue);
+            transition: transform 0.1s linear;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--dynamo-blue);
+            transition: transform 0.2s ease-out, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+        }
+        .cursor-outline.hover {
+            transform: scale(1.5);
+            width: 60px;
+            height: 60px;
+            border-color: rgba(45, 67, 108, 0.5);
+        }
+        
+        /* Animaciones de Revelado en Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.19, 1, 0.22, 1), transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+             font-size: clamp(2.5rem, 8vw, 4rem);
+             font-weight: 700; /* Reducido para un look más refinado */
+             color: var(--dynamo-dark-gray);
+             line-height: 1.1;
+        }
+        
+        .card {
+            border-radius: 12px; /* Ligeramente más redondeado */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .btn-primary {
+            background-color: var(--dynamo-blue);
+            color: var(--dynamo-white);
+            font-weight: 700;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(45, 67, 108, 0.2), 0 4px 6px -4px rgba(45, 67, 108, 0.2);
+        }
+        
+        /* Estilo futurista para la navegación */
+        .nav-capsule {
+            background-color: rgba(248, 249, 251, 0.7); /* Usando el gris claro de la paleta */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05); /* Borde más sutil */
+            transition: all 0.4s ease;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--dynamo-blue);
+        }
+
+        /* Animación maquiavélica para el logo de la nav */
+        .nav-logo-img {
+            transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Curva de easing con rebote */
+        }
+        .nav-capsule:hover .nav-logo-img {
+            transform: rotate(360deg);
+        }
+
+
+        /* Efecto Aurora Boreal */
+        .aurora-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .aurora-bg::before,
+        .aurora-bg::after {
+            content: '';
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(45, 67, 108, 0.15) 0%, transparent 40%);
+            border-radius: 50%;
+            opacity: 0.5;
+            mix-blend-mode: screen;
+            animation: aurora-flow 25s infinite linear;
+        }
+        .aurora-bg::after {
+            background: radial-gradient(circle at center, rgba(135, 206, 235, 0.15) 0%, transparent 45%);
+            animation-name: aurora-flow-2;
+            animation-duration: 35s;
+        }
+        @keyframes aurora-flow {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.5); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.5); }
+        }
+        @keyframes aurora-flow-2 {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1.8); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg) scale(1.8); }
+        }
+
+        /* Estilo para logos de aliados */
+        .ally-logo {
+            max-height: 48px; /* 3rem */
+            width: auto;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .ally-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Animación de Marquee para Logos */
+        .logo-marquee-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            padding: 2rem 0;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .logo-marquee-content {
+            display: flex;
+            width: fit-content; /* Ancho basado en el contenido */
+            animation: marquee 40s linear infinite;
+        }
+        .logo-marquee-container:hover .logo-marquee-content {
+            animation-play-state: paused;
+        }
+        .logo-item {
+            flex-shrink: 0;
+            padding: 0 4rem; /* Espacio entre logos */
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Estilos para la demo de Dynamood Ads */
+        .ads-demo-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        .ads-demo-card:nth-child(2) {
+            transform: translateY(10px) scale(0.95);
+            filter: blur(2px);
+            opacity: 0.7;
+            transition: all 0.4s ease;
+        }
+        .card:hover .ads-demo-card:nth-child(1) {
+            transform: translateY(-15px) rotate(-3deg);
+        }
+        .card:hover .ads-demo-card:nth-child(2) {
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+            opacity: 1;
+        }
+
+        /* Estilos para la demo de Dynamood Community */
+        .community-card-content {
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+        }
+        .community-demo-ui {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: white;
+            opacity: 0;
+            transform: translateY(50%);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s ease;
+            border-radius: 0 0 12px 12px;
+        }
+        .card.community-card .community-card-content-wrapper:hover {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        .card.community-card .community-card-content-wrapper:hover + .community-demo-ui {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .kanban-col {
+            background-color: var(--dynamo-light-gray);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Pantalla de Carga -->
+    <div class="preloader">
+        <div class="preloader-text">DYNAMOOD</div>
+    </div>
+
+    <!-- Cursor Personalizado -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navegación Flotante Futurista -->
+    <nav class="sticky top-0 z-50 p-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo Capsule -->
+                <a href="#" class="nav-capsule shadow-md rounded-full p-2 hover:shadow-lg">
+                    <img src="img/logo-grande.png" alt="Dynamood Logo" class="h-8 nav-logo-img">
+                </a>
+
+                <!-- Navigation Links & CTA Capsule -->
+                <div class="nav-capsule hidden md:flex items-center space-x-1 shadow-md rounded-full p-1.5 hover:shadow-lg">
+                    <a href="#que-es" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">El Proyecto</a>
+                    <a href="#metodologia" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Metodología</a>
+                    <a href="#aliados" class="nav-link text-gray-600 font-medium px-4 py-2 rounded-full text-sm">Aliados</a>
+                    <a href="#" class="btn btn-primary text-sm ml-2">Contactar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <header class="relative overflow-hidden bg-white">
+            <!-- Fondo Aurora -->
+            <div class="aurora-bg"></div>
+
+            <!-- Contenido del Hero -->
+            <div class="relative z-10 max-w-7xl mx-auto py-24 sm:py-32 px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+                <!-- Espacio para el Logo -->
+                <div class="mb-8 reveal">
+                    <!-- Usamos la imagen del logo directamente -->
+                    <img src="img/logo-grande.png" alt="Dynamood Logo" class="h-24">
+                </div>
+
+                <h1 class="text-5xl font-bold tracking-tighter text-gray-900 sm:text-6xl md:text-8xl reveal">
+                    <span class="block">Comunicación académica,</span>
+                    <span class="block" style="color: var(--dynamo-blue);">finalmente intuitiva.</span>
+                </h1>
+                <p class="mt-8 max-w-2xl mx-auto text-lg sm:text-xl reveal" style="color: var(--dynamo-medium-gray);">
+                    Dynamood es la plataforma que centraliza la vida universitaria para fortalecer la comunidad académica a través de un diseño funcional y sostenible.
+                </p>
+            </div>
+        </header>
+
+        <!-- 2. Qué es Dynamood Section -->
+        <section id="que-es" class="py-20 md:py-32" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="section-title">¿Qué es Dynamood?</h2>
+                    <p class="mt-4 text-lg space-y-4" style="color: var(--dynamo-medium-gray);">
+                        <span>Dynamood es una aplicación académica desarrollada para optimizar la comunicación entre estudiantes, docentes e institución en el programa de Diseño Gráfico de la CUN. Su enfoque combina diseño UX/UI, comunicación visual y sostenibilidad, ofreciendo una herramienta intuitiva y funcional que mejora el flujo de información y fortalece la comunidad académica.</span>
+                        <br><br>
+                        <span>Nace de la necesidad de centralizar los canales de comunicación y brindar una experiencia más eficiente, moderna y adaptable al contexto de los estudiantes de jornada nocturna.</span>
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-6 reveal">
+                    <div class="card p-6 text-center">
+                        <div class="relative w-10 h-10 mx-auto">
+                            <i data-feather="users" 
+                               class="absolute inset-0 w-full h-full transition-transform duration-300 ease-out" 
+                               style="color: var(--dynamo-blue);">
+                            </i>
+                        </div>
+                        <h3 class="mt-4 font-bold">Comunidad</h3>
+                        <p class="text-sm mt-1" style="color: var(--dynamo-medium-gray);">Fortalece lazos</p>
+                    </div>
+                     <div class="card p-6 text-center">
+                        <div class="relative w-10 h-10 mx-auto">
+                            <i data-feather="message-circle" 
+                               class="absolute inset-0 w-full h-full transition-transform duration-300 ease-out" 
+                               style="color: var(--dynamo-blue);">
+                            </i>
+                        </div>
+                        <h3 class="mt-4 font-bold">Comunicación</h3>
+                        <p class="text-sm mt-1" style="color: var(--dynamo-medium-gray);">Centraliza canales</p>
+                    </div>
+                     <div class="card p-6 text-center">
+                        <div class="relative w-10 h-10 mx-auto">
+                            <i data-feather="cpu" 
+                               class="absolute inset-0 w-full h-full transition-transform duration-300 ease-out" 
+                               style="color: var(--dynamo-blue);">
+                            </i>
+                        </div>
+                        <h3 class="mt-4 font-bold">Eficiencia</h3>
+                        <p class="text-sm mt-1" style="color: var(--dynamo-medium-gray);">Optimiza procesos</p>
+                    </div>
+                     <div class="card p-6 text-center">
+                        <div class="relative w-10 h-10 mx-auto">
+                            <i data-feather="pen-tool" 
+                               class="absolute inset-0 w-full h-full transition-transform duration-300 ease-out" 
+                               style="color: var(--dynamo-blue);">
+                            </i>
+                        </div>
+                        <h3 class="mt-4 font-bold">Diseño</h3>
+                        <p class="text-sm mt-1" style="color: var(--dynamo-medium-gray);">Intuitivo y funcional</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Objetivo del Proyecto -->
+        <section id="objetivo" class="py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Objetivo del Proyecto</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        El objetivo principal de Dynamood es desarrollar un modelo de negocio sostenible que permita su expansión a otras instituciones educativas.
+                    </p>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="card p-8 reveal">
+                        <i data-feather="user" class="mx-auto w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Suscripción Individual</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Acceso premium para estudiantes y docentes.</p>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.1s;">
+                        <i data-feather="shield" class="mx-auto w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Licenciamiento Institucional</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Implementación completa en universidades o facultades.</p>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.2s;">
+                        <i data-feather="gift" class="mx-auto w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Modalidad Freemium</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Versión gratuita con funciones básicas y opciones de mejora.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Metodología -->
+        <section id="metodologia" class="py-20 md:py-32" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Diseño Centrado en el Usuario</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        El desarrollo de Dynamood se basa en la metodología de Diseño Centrado en el Usuario (DCU), la cual involucra activamente a los usuarios en todas las etapas del proceso para crear soluciones útiles y alineadas con sus expectativas reales.
+                    </p>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card p-8 reveal">
+                        <span class="font-bold text-lg" style="color: var(--dynamo-blue);">01</span>
+                        <h3 class="text-xl font-bold mt-2">Investigación</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Recolección de datos mediante encuestas, entrevistas y análisis de competencia.</p>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.1s;">
+                        <span class="font-bold text-lg" style="color: var(--dynamo-blue);">02</span>
+                        <h3 class="text-xl font-bold mt-2">Definición</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Identificación de los principales problemas de comunicación y accesibilidad.</p>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.2s;">
+                        <span class="font-bold text-lg" style="color: var(--dynamo-blue);">03</span>
+                        <h3 class="text-xl font-bold mt-2">Diseño</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Desarrollo de la interfaz, la estructura visual, el mapa de navegación y los prototipos.</p>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.3s;">
+                        <span class="font-bold text-lg" style="color: var(--dynamo-blue);">04</span>
+                        <h3 class="text-xl font-bold mt-2">Evaluación</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Validación de prototipos con los usuarios y ajustes realizados a partir de la retroalimentación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Resultados y Campaña -->
+        <section id="resultados" class="py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="section-title">Resultados del Prototipo</h2>
+                    <p class="mt-4 text-lg" style="color: var(--dynamo-medium-gray);">
+                        El prototipo final presenta una interfaz limpia, funcional e intuitiva, mejorando la comunicación, centralizando la información y reduciendo el estrés.
+                    </p>
+                    <div class="mt-8">
+                        <a href="https://www.figma.com/proto/jshe8ZgqzSoSfPVk2wLOCL/Dynamood-Final?node-id=257-44&starting-point-node-id=257%3A44&scaling=scale-down&content-scaling=fixed" target="_blank" class="btn btn-primary">Ver prototipo en Figma</a>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h3 class="text-3xl font-bold">Campaña “Ruido Gráfico”</h3>
+                    <p class="mt-4" style="color: var(--dynamo-medium-gray);">
+                        Para sensibilizar sobre la saturación visual, lanzamos la campaña “Ruido Gráfico” en redes sociales. El mensaje <span class="font-semibold text-gray-700">“Demasiada información, cero claridad”</span>, contrastó piezas caóticas con versiones limpias, generando alta participación y fomentando la reflexión sobre la comunicación visual responsable.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Aliados Estratégicos -->
+        <section id="aliados" class="py-20 md:py-32" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Aliados Estratégicos</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg" style="color: var(--dynamo-medium-gray);">
+                        Colaboramos con líderes en tecnología y emprendimiento para fortalecer nuestro crecimiento y modelo de negocio.
+                    </p>
+                </div>
+                <div class="mt-16 logo-marquee-container reveal">
+                    <div class="logo-marquee-content">
+                        <!-- Logos Originales -->
+                        <div class="logo-item"><img src="img/logo-mintic.png" alt="Logo MINTIC Apps.co" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-cun.png" alt="Logo CUN" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-google-startups.png" alt="Logo Google for Startups" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-aws.png" alt="Logo AWS Activate" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-edtech.png" alt="Logo EdTech Hub" class="ally-logo"></div>
+                        
+                        <!-- Logos Duplicados para el efecto infinito -->
+                        <div class="logo-item"><img src="img/logo-mintic.png" alt="Logo MINTIC Apps.co" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-cun.png" alt="Logo CUN" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-google-startups.png" alt="Logo Google for Startups" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-aws.png" alt="Logo AWS Activate" class="ally-logo"></div>
+                        <div class="logo-item"><img src="img/logo-edtech.png" alt="Logo EdTech Hub" class="ally-logo"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Nuevas Líneas de Producto -->
+        <section id="productos" class="py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Nuevas Líneas de Producto</h2>
+                </div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    <div class="card p-8 reveal relative overflow-hidden community-card">
+                        <div class="community-card-content relative z-20">
+                            <div class="community-card-content-wrapper">
+                                <h3 class="text-2xl font-bold">Dynamood Community</h3>
+                                <p class="mt-4" style="color: var(--dynamo-medium-gray);">Espacio colaborativo para estudiantes y profesionales enfocado en proyectos e innovación. Integra herramientas como Kanban, Scrum y diagramas de Gantt.</p>
+                            </div>
+                            <a href="https://www.figma.com/proto/OlCbd2cz4nnMkcQUmZD1zo/Dynamood-Comunity?node-id=0-1&p=f&t=GcnwPe8PISt95HwM-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=257%3A44" target="_blank" class="btn btn-primary mt-6">Ver prototipo</a>
+                        </div>
+                        <!-- UI Demo Oculta -->
+                        <div class="community-demo-ui p-4 flex flex-col">
+                             <p class="text-xs font-bold text-gray-800 flex-shrink-0">Proyecto: Rediseño App</p>
+                             <div class="mt-2 flex-grow grid grid-cols-3 gap-2 text-xs overflow-hidden">
+                                <div class="kanban-col rounded p-1.5"><span class="font-semibold">To Do</span><div class="mt-1 bg-white p-1 rounded shadow-sm">Investigación</div></div>
+                                <div class="kanban-col rounded p-1.5"><span class="font-semibold">In Progress</span><div class="mt-1 bg-white p-1 rounded shadow-sm">Diseño UI</div></div>
+                                <div class="kanban-col rounded p-1.5"><span class="font-semibold">Done</span><div class="mt-1 bg-white p-1 rounded shadow-sm">Briefing</div></div>
+                             </div>
+                        </div>
+                    </div>
+                    <div class="card p-8 reveal" style="transition-delay: 0.1s;">
+                        <h3 class="text-2xl font-bold">Dynamood Ads</h3>
+                        <p class="mt-4" style="color: var(--dynamo-medium-gray);">Sistema de publicidad segmentada con IA que permite a las marcas conectar con comunidades estudiantiles, generando valor y una fuente de monetización sostenible.</p>
+                        
+                        <!-- Demo visual de Dynamood Ads -->
+                        <div class="mt-6 relative h-48">
+                            <!-- Card de Dashboard (detrás) -->
+                            <div class="ads-demo-card absolute w-full">
+                                <p class="text-xs font-bold text-gray-800">Dashboard de Campaña</p>
+                                <div class="mt-2 grid grid-cols-3 gap-2 text-center">
+                                    <div><p class="text-xs text-gray-500">Impresiones</p><p class="font-bold text-sm" style="color: var(--dynamo-blue);">12.4K</p></div>
+                                    <div><p class="text-xs text-gray-500">Clics</p><p class="font-bold text-sm" style="color: var(--dynamo-blue);">872</p></div>
+                                    <div><p class="text-xs text-gray-500">CTR</p><p class="font-bold text-sm" style="color: var(--dynamo-blue);">7.03%</p></div>
+                                </div>
+                            </div>
+                            <!-- Card de Anuncio (delante) -->
+                            <div class="ads-demo-card absolute w-full">
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">Publicidad</span>
+                                <p class="mt-2 font-bold text-gray-800">20% OFF en tu plan de Adobe</p>
+                                <p class="text-sm text-gray-500 mt-1">Obtén todas las apps de Creative Cloud con un descuento especial.</p>
+                                <a href="https://www.figma.com/proto/ZpLv3yrlsCIHYclHWOoLxr/Dynamood-Add?node-id=257-44&p=f&t=TXXP0NnrEXjUuLvA-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=257%3A44" target="_blank" class="block w-full mt-3 text-sm font-bold py-1.5 rounded text-center" style="background-color: var(--dynamo-blue); color: white;">Ver prototipo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Estrategias de Crecimiento -->
+        <section id="crecimiento" class="py-20 md:py-32" style="background-color: var(--dynamo-light-gray);">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center reveal">
+                    <h2 class="section-title">Estrategias de Crecimiento</h2>
+                </div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Estrategia Push -->
+                    <div class="card p-8 reveal">
+                        <i data-feather="send" class="w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Estrategia Push</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Campañas directas (email, LinkedIn) a instituciones y aliados para aumentar la visibilidad y generar alianzas.</p>
+                    </div>
+                    <!-- Estrategia Pull -->
+                    <div class="card p-8 reveal" style="transition-delay: 0.1s;">
+                        <i data-feather="magnet" class="w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Estrategia Pull</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Creación de contenido de valor (webinars, blogs) para atraer usuarios de forma orgánica y fidelizarlos.</p>
+                    </div>
+                    <!-- Estrategia B2B2C -->
+                    <div class="card p-8 reveal" style="transition-delay: 0.2s;">
+                        <i data-feather="briefcase" class="w-10 h-10 mb-4" style="color: var(--dynamo-blue);"></i>
+                        <h3 class="text-xl font-bold">Estrategia B2B2C</h3>
+                        <p class="mt-2" style="color: var(--dynamo-medium-gray);">Colaboración con universidades que actúan como puente para escalar la implementación y fortalecer la credibilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Economía Naranja -->
+        <section id="economia-naranja" class="py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+                <div class="reveal md:col-span-1 flex justify-center">
+                    <div class="p-8 rounded-full" style="background-color: #FFF7ED;">
+                        <i data-feather="sun" class="w-24 h-24" style="color: #F97316;"></i>
+                    </div>
+                </div>
+                <div class="reveal md:col-span-2">
+                    <h2 class="section-title">Economía Naranja</h2>
+                    <p class="mt-6 text-lg" style="color: var(--dynamo-medium-gray);">
+                        Dynamood forma parte del ecosistema de la Economía Naranja al integrar creatividad, diseño y tecnología en la educación. Esto nos permite acceder a beneficios e incentivos estatales, consolidando un modelo sostenible con proyección nacional e internacional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <p style="color: var(--dynamo-medium-gray);">&copy; <span id="year"></span> Dynamood. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- Pantalla de Carga ---
+        const preloader = document.querySelector('.preloader');
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                preloader.classList.add('loaded');
+            }, 500); // Mínimo 500ms de visualización
+        });
+
+        // --- Cursor Personalizado ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const interactiveElements = document.querySelectorAll('a, button, .card');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: 'forwards' });
+        });
+
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseover', () => cursorOutline.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+        });
+
+        // --- Iconos ---
+        feather.replace();
+
+        // --- Animaciones de Revelado en Scroll ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Añadir un pequeño retraso para un efecto más escalonado si se desea
+                    const delay = parseInt(entry.target.style.transitionDelay) || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('reveal-visible');
+                    }, delay);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        revealElements.forEach((el, index) => {
+             // Aplicar un retraso escalonado a elementos en la misma sección
+             // const parent = el.closest('section, div.grid');
+             // if(parent && parent.contains(el)) {
+             //     const siblings = Array.from(parent.querySelectorAll('.reveal'));
+             //     const elIndex = siblings.indexOf(el);
+             //     el.style.transitionDelay = `${elIndex * 100}ms`;
+             // }
+            observer.observe(el);
+        });
+
+        // --- Actualizar Año del Footer ---
+        document.getElementById('year').textContent = new Date().getFullYear();
+    });
+    </script>
+</body>
+</html>
